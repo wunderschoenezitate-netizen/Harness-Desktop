@@ -5,7 +5,7 @@
  */
 
 /**
- * Project view right panel: `Threads | Context`.
+ * Project view right panel: `Threads | Context | Channels`.
  *
  * Mounted by Layout in place of the generic project panel host whenever a
  * project-bound conversation is open (normal chats and the start screen never
@@ -25,6 +25,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import useSWR from 'swr';
 
+import { ProjectChannelsTab } from '@/renderer/components/projects/ProjectChannelsTab';
 import { ipcBridge } from '@/common';
 import type { TChatConversation } from '@/common/config/storage';
 import type { ProjectConfig } from '@/common/projects/types';
@@ -277,9 +278,11 @@ export const PROJECT_SETTINGS_EVENT = 'aion:project-settings-open';
 // Presentational view (unit-tested)
 // ---------------------------------------------------------------------------
 
-export type ProjectPanelTab = 'threads' | 'context';
+export type ProjectPanelTab = 'threads' | 'context' | 'channels';
 
 export type ProjectRightPanelViewProps = {
+  projectId?: string;
+  workspacePath?: string;
   tab: ProjectPanelTab;
   onTabChange: (tab: ProjectPanelTab) => void;
   threads: ProjectThreadView[];
@@ -321,6 +324,8 @@ const SectionTitle: React.FC<{ children: React.ReactNode; count?: number }> = ({
 );
 
 export const ProjectRightPanelView: React.FC<ProjectRightPanelViewProps> = ({
+  projectId,
+  workspacePath,
   tab,
   onTabChange,
   threads,
@@ -413,13 +418,23 @@ export const ProjectRightPanelView: React.FC<ProjectRightPanelViewProps> = ({
       {/* Same tab bar chrome + 12px baseline as the explorer's Files | Changes. */}
       <div
         role='tablist'
-        className='flex items-center gap-2px ps-12px pe-8px py-4px flex-shrink-0 border-b border-[var(--bg-3)]'
+        className='flex items-center gap-2px flex-wrap ps-12px pe-8px py-4px flex-shrink-0 border-b border-[var(--bg-3)]'
       >
         {tabButton('threads', t('project.workspace.tabs.threads', { defaultValue: 'Threads' }))}
         {tabButton('context', t('project.workspace.tabs.context', { defaultValue: 'Context' }))}
+        {tabButton('channels', t('conversation.channels.title'))}
       </div>
 
-      {tab === 'threads' ? (
+      {tab === 'channels' ? (
+        <ProjectChannelsTab
+          key={projectId}
+          projectId={projectId ?? ''}
+          resolveId={async () =>
+            resolveRunnerProjectId(await projectThreadsApi.listProjects.invoke(), projectId ?? '', workspacePath)
+          }
+          onStartThread={onStartThread}
+        />
+      ) : tab === 'threads' ? (
         <div className='flex-1 min-h-0 overflow-y-auto ps-12px pe-8px pb-12px' role='tabpanel' data-tab='threads'>
           <div className='flex items-center gap-8px pt-8px'>
             <Input
@@ -647,6 +662,8 @@ export const ProjectRightPanel: React.FC<ProjectRightPanelProps> = ({ projectId,
     >
       {!collapsed && dragHandle}
       <ProjectRightPanelView
+        projectId={projectId}
+        workspacePath={workspace?.display_path}
         tab={tab}
         onTabChange={setTab}
         threads={threads}

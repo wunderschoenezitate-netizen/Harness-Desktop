@@ -1,3 +1,6 @@
+import { app } from 'electron';
+import { join } from 'node:path';
+import { createChannelsStore } from './channelsStore';
 import { randomUUID } from 'node:crypto';
 import { bridge } from '@/common/platform/bridge';
 import type { ProjectConfig, SaveProjectAccount, StartProjectThread } from '@/common/projects/types';
@@ -17,6 +20,12 @@ export function initProjectsBridge() {
       }
     });
   }
+  const channels = createChannelsStore(
+    join(app.getPath('userData'), 'projects'),
+    () => join(app.getAppPath(), 'scripts/workspace/notes_formatter.py'),
+    (projectId) => store.projects().find((p) => p.id === projectId)?.repoPath
+  );
+  for (const [name, handler] of Object.entries(channels)) register('channels:' + name, handler);
   register('list', () => store.projects());
   register('save', (value: ProjectConfig) => store.save(value));
   register('delete', (value: { id: string }) => runner.delete(id.parse(value.id)));

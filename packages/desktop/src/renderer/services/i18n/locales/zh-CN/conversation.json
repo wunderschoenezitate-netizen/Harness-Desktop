@@ -1,4 +1,15 @@
 {
+  "channels": {
+    "title": "频道",
+    "notes": "笔记",
+    "workmap": "工作计划与日志",
+    "seo": "SEO 统计",
+    "reddit": "Reddit 雷达",
+    "cards": "数据卡片与更新日志",
+    "thread": "发送到线程",
+    "copy": "复制帖子和图片",
+    "approve": "批准规则提案"
+  },
   "welcome": {
     "title": "Hi，今天有什么安排？",
     "placeholder": "发消息、上传文件、打开文件夹、创建定时任务，或输入 / 唤起命令...",
