@@ -1,4 +1,15 @@
 {
+  "channels": {
+    "title": "頻道",
+    "notes": "筆記",
+    "workmap": "工作計畫與日誌",
+    "seo": "SEO 統計",
+    "reddit": "Reddit 雷達",
+    "cards": "資料卡片與更新日誌",
+    "thread": "傳送至討論串",
+    "copy": "複製貼文與圖片",
+    "approve": "核准規則提案"
+  },
   "welcome": {
     "title": "Hi，今天有什麼安排？",
     "placeholder": "發送訊息、上傳檔案、開啟資料夾、建立定時任務，或輸入 / 喚起命令...",

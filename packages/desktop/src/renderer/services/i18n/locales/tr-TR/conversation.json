@@ -1,4 +1,15 @@
 {
+  "channels": {
+    "title": "Kanallar",
+    "notes": "Notlar",
+    "workmap": "İş planı ve günlük",
+    "seo": "SEO istatistikleri",
+    "reddit": "Reddit radarı",
+    "cards": "Veri kartları ve değişiklikler",
+    "thread": "Konuya gönder",
+    "copy": "Gönderiyi ve resmi kopyala",
+    "approve": "Kural önerisini onayla"
+  },
   "welcome": {
     "title": "Merhaba, bugünkü planın nedir?",
     "placeholder": "Mesaj gönder, dosya yükle, klasör aç veya komutlar için / yaz...",

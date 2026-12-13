@@ -1,4 +1,15 @@
 {
+  "channels": {
+    "title": "Channels",
+    "notes": "Notes",
+    "workmap": "Workmap & Log",
+    "seo": "SEO Stats",
+    "reddit": "Reddit Radar",
+    "cards": "Data Cards & Changelog",
+    "thread": "Send to Thread",
+    "copy": "Copy Post + Image",
+    "approve": "Approve Rule Proposal"
+  },
   "welcome": {
     "title": "Hi, what's your plan for today?",
     "placeholder": "Send a message, upload files, open a folder, create a scheduled task, or type / for commands...",
