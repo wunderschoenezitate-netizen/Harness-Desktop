@@ -1,4 +1,15 @@
 {
+  "channels": {
+    "title": "Canaux",
+    "notes": "Notes",
+    "workmap": "Plan et journal",
+    "seo": "Statistiques SEO",
+    "reddit": "Radar Reddit",
+    "cards": "Fiches et modifications",
+    "thread": "Envoyer au fil",
+    "copy": "Copier le message et l’image",
+    "approve": "Approuver la règle proposée"
+  },
   "welcome": {
     "title": "Bonjour, quel est votre plan pour aujourd'hui ?",
     "placeholder": "Envoyez un message, téléversez des fichiers, ouvrez un dossier, créez une tâche planifiée ou tapez / pour les commandes...",

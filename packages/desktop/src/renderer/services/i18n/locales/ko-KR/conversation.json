@@ -1,4 +1,15 @@
 {
+  "channels": {
+    "title": "채널",
+    "notes": "메모",
+    "workmap": "작업 계획 및 기록",
+    "seo": "SEO 통계",
+    "reddit": "Reddit 레이더",
+    "cards": "데이터 카드 및 변경 내역",
+    "thread": "스레드로 보내기",
+    "copy": "게시물 및 이미지 복사",
+    "approve": "규칙 제안 승인"
+  },
   "welcome": {
     "title": "안녕하세요, 오늘의 계획은 무엇인가요?",
     "placeholder": "메시지 전송, 파일 업로드, 폴더 열기, 예약 작업 만들기 또는 / 로 명령 호출...",
